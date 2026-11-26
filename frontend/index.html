@@ -36,9 +36,15 @@
                 </div>
                 <span class="logo-text">ChurnSense <span class="logo-ai">AI</span></span>
             </div>
-            <div class="header-badge" id="model-badge">
-                <span class="badge-dot"></span>
-                <span id="model-accuracy">Loading model...</span>
+            <div class="header-badges">
+                <div class="header-badge" id="model-badge">
+                    <span class="badge-dot"></span>
+                    <span id="model-accuracy">Loading model...</span>
+                </div>
+                <div class="header-badge header-badge-ai" id="genai-badge">
+                    <span class="badge-dot badge-dot-ai"></span>
+                    <span id="genai-status">GenAI: Checking...</span>
+                </div>
             </div>
         </div>
     </header>
@@ -50,8 +56,8 @@
             <span class="gradient-text">Churn Instantly</span>
         </h1>
         <p class="hero-subtitle">
-            Powered by a Random Forest model trained on 7,000+ telecom customer records.
-            Enter customer details below to get an AI-driven churn prediction.
+            Powered by a Random Forest model trained on 7,000+ telecom customer records,
+            enhanced with <strong>Generative AI</strong> for risk explanations, retention emails, and what-if simulations.
         </p>
     </section>
 
@@ -64,7 +70,22 @@
                     <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M16 21v-2a4 4 0 0 0-4-4H6a4 4 0 0 0-4 4v2"/><circle cx="9" cy="7" r="4"/><path d="M22 21v-2a4 4 0 0 0-3-3.87"/><path d="M16 3.13a4 4 0 0 1 0 7.75"/></svg>
                     Customer Details
                 </h2>
-                <p class="card-desc">Fill in the customer's service information to predict churn risk.</p>
+                <p class="card-desc">Fill in the customer's service information—or describe them in plain English below.</p>
+            </div>
+
+            <!-- AI Quick-Fill -->
+            <div class="ai-intake-box">
+                <div class="ai-intake-header">
+                    <span class="ai-pill">✨ GenAI Smart Intake</span>
+                    <button type="button" class="example-chip" id="fill-example-btn">Try example note</button>
+                </div>
+                <div class="ai-intake-controls">
+                    <textarea id="ai-customer-notes" rows="2" placeholder="e.g. Female senior citizen, 2 months tenure, Fiber optic, $94.50/mo, Month-to-month contract, Electronic check, no online security or tech support"></textarea>
+                    <button type="button" class="ai-secondary-btn" id="ai-parse-btn">
+                        ✨ Auto-Fill Form
+                    </button>
+                </div>
+                <div class="ai-intake-feedback hidden" id="ai-parse-feedback"></div>
             </div>
 
             <form id="predict-form">
@@ -293,6 +314,73 @@
 
                 <div class="confidence-note" id="confidence-note">
                     Model confidence: <strong id="confidence-val">0%</strong>
+                </div>
+
+                <!-- GenAI Retention Strategist Section -->
+                <div class="genai-section" id="genai-section">
+                    <div class="genai-section-header">
+                        <div class="genai-title-wrap">
+                            <span class="ai-pill">✨ GenAI Retention Strategist</span>
+                            <span class="genai-mode-badge" id="genai-plan-mode">Analyzing...</span>
+                        </div>
+                    </div>
+
+                    <div class="genai-loading hidden" id="genai-loading">
+                        <span class="spinner"></span> Generating ML-grounded explanation & retention playbook...
+                    </div>
+
+                    <div class="genai-content hidden" id="genai-content">
+                        <div class="genai-notice hidden" id="genai-notice"></div>
+
+                        <div class="genai-block">
+                            <h4>📊 Executive Risk Summary</h4>
+                            <p id="ai-summary" class="ai-summary-text"></p>
+                        </div>
+
+                        <div class="genai-grid">
+                            <div class="genai-block">
+                                <h4>🔍 Top ML Risk Drivers</h4>
+                                <ul id="ai-drivers-list" class="ai-list"></ul>
+                            </div>
+
+                            <div class="genai-block">
+                                <h4>🎯 Recommended Retention Actions</h4>
+                                <div id="ai-actions-list" class="ai-actions-list"></div>
+                            </div>
+                        </div>
+
+                        <div class="genai-grid">
+                            <div class="genai-block">
+                                <div class="email-header-row">
+                                    <h4>✉️ Personalized Retention Email</h4>
+                                    <button type="button" class="copy-btn" id="copy-email-btn">Copy Email</button>
+                                </div>
+                                <div class="email-subject" id="ai-email-subject"></div>
+                                <pre class="email-body" id="ai-email-body"></pre>
+                            </div>
+
+                            <div class="genai-block">
+                                <h4>📞 Agent Call Script</h4>
+                                <ul id="ai-script-list" class="ai-list"></ul>
+                            </div>
+                        </div>
+
+                        <!-- What-If Retention Copilot -->
+                        <div class="genai-block copilot-block">
+                            <h4>💬 What-If Retention Copilot</h4>
+                            <p class="copilot-hint">Ask a follow-up or simulate contract/service changes against the real Random Forest model:</p>
+                            <div class="copilot-chips">
+                                <button type="button" class="example-chip copilot-chip" data-q="What if we switch them to a One year contract and add Tech Support?">1-yr contract + Tech Support</button>
+                                <button type="button" class="example-chip copilot-chip" data-q="What if they switch to Credit card (automatic) and add Online Security?">Autopay + Online Security</button>
+                                <button type="button" class="example-chip copilot-chip" data-q="Summarize the strongest reason to prioritize this customer today.">Why prioritize today?</button>
+                            </div>
+                            <div class="copilot-messages" id="copilot-messages"></div>
+                            <div class="copilot-input-row">
+                                <input type="text" id="copilot-input" placeholder="Ask e.g. 'What if we move them to a Two year contract?'" />
+                                <button type="button" class="ai-secondary-btn" id="copilot-send-btn">Ask AI</button>
+                            </div>
+                        </div>
+                    </div>
                 </div>
             </div>
         </div>

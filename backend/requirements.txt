@@ -5,3 +5,5 @@ numpy==2.2.5
 scikit-learn==1.6.1
 imbalanced-learn==0.13.0
 xgboost==3.0.0
+requests==2.32.3
+python-dotenv==1.0.1
