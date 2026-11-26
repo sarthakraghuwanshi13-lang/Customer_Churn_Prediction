@@ -1,5 +1,8 @@
 # 🔮 ChurnSense AI — Customer Churn Prediction + GenAI Retention Strategist
 
+🌐 **Open Project Website:** [https://sarthakraghuwanshi13-lang.github.io/Customer_Churn_Prediction/](https://sarthakraghuwanshi13-lang.github.io/Customer_Churn_Prediction/)  
+🖥️ **Open Local Preview:** [http://127.0.0.1:8080](http://127.0.0.1:8080) *(when running locally; start the Flask backend at `http://127.0.0.1:5000` for live ML + GenAI predictions)*
+
 A full-stack Machine Learning + **Generative AI** project that predicts customer churn for telecom companies using a **Random Forest** model, explains risk drivers with counterfactual analysis, generates personalized retention playbooks/emails, and provides a live **"What-If" Retention Copilot** via a **Flask API** and dark-themed **web frontend**.
 
 ## 📁 Project Structure
